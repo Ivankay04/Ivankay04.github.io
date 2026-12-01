@@ -13,13 +13,13 @@
   if(lb){document.querySelectorAll('.gallery .g-item').forEach(function(it){it.addEventListener('click',function(){li.src=it.querySelector('img').src;lb.classList.add('open');});});
     lb.addEventListener('click',function(e){if(e.target!==li)lb.classList.remove('open');});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open');});}
-  var f=document.getElementById('bookingForm');
+  var f=document.getElementById('bookingForm'),t0=Date.now();
   if(f){f.addEventListener('submit',async function(e){e.preventDefault();
     var btn=document.getElementById('f-btn'),st=document.getElementById('f-status'),d=f.dataset,label=btn.innerHTML;
     btn.disabled=true;btn.textContent=d.sending;
     function v(id){var x=document.getElementById(id);return x?x.value:'';}
-    var data={secret:'asferia2026secret',name:v('f-name'),phone:v('f-phone'),email:v('f-email'),tour:v('f-tour')+' ('+d.tag+')',date:v('f-date'),people:v('f-people')};
-    try{var r=await fetch('https://asferia-bot-production.up.railway.app/booking',{method:'POST',headers:{'Content-Type':'application/json','X-Secret':'asferia2026secret'},body:JSON.stringify(data)});
+    var data={name:v('f-name'),phone:v('f-phone'),email:v('f-email'),tour:v('f-tour')+' ('+d.tag+')',date:v('f-date'),people:v('f-people'),t:Date.now()-t0};
+    try{var r=await fetch('https://asferia-bot-production.up.railway.app/booking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
       if(!r.ok)throw new Error();btn.textContent='✓ '+d.sent;btn.style.background='#3B4A3F';st.textContent=d.sentmsg;st.style.color='';st.style.display='block';f.reset();
     }catch(err){btn.disabled=false;btn.innerHTML=label;st.textContent=d.err;st.style.color='#e07070';st.style.display='block';}
   });}
