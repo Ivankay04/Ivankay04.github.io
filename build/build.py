@@ -25,7 +25,9 @@ def _slot(path, fallback):
     return path if os.path.exists(os.path.join(ROOT, path)) else fallback
 HERO['freeride'] = _slot('assets/v2/freeride-hero.jpg', 'assets/v2/winter-catski.jpg')
 if SEASON_MODE == 'winter':
-    HERO['home'] = 'assets/pilot/season-winter.jpg'
+    HERO['home'] = _slot('assets/v2/home-winter.jpg', 'assets/pilot/season-winter.jpg')
+# Фон блока заявки: на зимних страницах (и на главной зимой) — зимний кадр.
+BOOKING_WINTER = 'assets/v2/booking-winter.jpg'
 STOPS = ['assets/pilot/stop-katon-karagay.webp', 'assets/pilot/stop-yazevoye.webp', 'assets/photo-radonlake.jpg', 'assets/pilot/stop-markakol.webp', 'assets/photo-maloulba.jpg']
 STAYS = [('bearlog-hotel.webp', 'Bear Log'), ('altai-resort.webp', 'Altai Resort'), ('stay-aituma-markakol.webp', 'Aituma'),
          ('stay-alasha-katon-karagay.jpg', 'Alasha'), ('teremok-rahman.webp', 'Teremok'), ('camp.jpg', '')]
@@ -35,8 +37,8 @@ MULTI = [('malo', 60000), ('uba', 65000), ('katon', 160000), (None, 0)]
 ACT = [60000, 80000, 20000, 20000, 50000, 50000, 0, 0]
 WINTER_SLOTS = ['assets/v2/winter-catski.jpg', 'assets/v2/winter-snowmobile.jpg']
 TEAM = [('photo-ivandirector.jpg', 'center top'), ('photo-gidalexandr.jpg', 'center 10%'), ('photo-gidvladislav.jpg', 'center 15%'), ('photo-admin-sofia.jpg', 'center 5%')]
-LEGAL = {'ru': 'ИП Кайгородов · ИИН 040204551300 · Юр. адрес: г. Риддер, проспект Независимости, д. 27, кв/офис 2 · Факт. адрес: г. Риддер, 3-й мкр, д. 9 (кафе «Милано») · АО «Kaspi Bank», БИК CASPKZKA, ИИК KZ40722S000042445158, Кбе 19 · Тел.: +7 777 065 02 60 · ivan.kaygorodov.2000@mail.ru · СНР (упрощённая декларация), не плательщик НДС',
-         'en': 'IE Kaigorodov · IIN 040204551300 · Registered address: 27 Nezavisimosti Ave., office 2, Ridder, Kazakhstan · Office: 3rd microdistrict, 9, Ridder · Kaspi Bank JSC, BIC CASPKZKA, IBAN KZ40722S000042445158, Kbe 19 · Tel.: +7 777 065 02 60 · ivan.kaygorodov.2000@mail.ru · Simplified tax regime, not a VAT payer'}
+LEGAL = {'ru': 'ИП Кайгородов · ИИН 040204551300 · Юр. адрес: г. Риддер, проспект Независимости, д. 27, кв/офис 2 · Тел.: +7 777 065 02 60',
+         'en': 'IE Kaigorodov · IIN 040204551300 · Registered address: 27 Nezavisimosti Ave., office 2, Ridder, Kazakhstan · Tel.: +7 777 065 02 60'}
 METRIKA = open(os.path.join(ROOT, 'build/metrika.html'), encoding='utf-8').read()
 
 def canon(lang, page):
@@ -144,13 +146,15 @@ def card(R, img, pill, title, desc, href=None, cls='', pillcls=''):
 <div class="corners"><span class="pill {pillcls}">{pill}</span></div><div class="tour-info"><h3>{title}</h3><div class="desc long">{desc}</div></div></{tag}>
 '''
 
-def booking(c, lang, page):
+def booking(c, lang, page, R=''):
+    wint = page in ('winter', 'freeride') or (page == 'home' and SEASON_MODE == 'winter')
+    bg = f' style="background-image:url(\'{R}{BOOKING_WINTER}\')"' if wint and os.path.exists(os.path.join(ROOT, BOOKING_WINTER)) else ''
     f = c['form']
     opts = ''.join(f'<option>{o}</option>' for o in f['options'][page])
     ppl = ''.join(f'<option>{o}</option>' for o in ['1', '2', '3', '4', '5–8', '9–12', '12+'])
     ben = ''.join(f'<li>{b}</li>' for b in f['benefits'])
     intl = lang in ('en', 'zh')
-    return f'''<section class="booking" id="booking"><div class="booking-bg"></div><div class="container"><div class="booking-grid">
+    return f'''<section class="booking" id="booking"><div class="booking-bg"{bg}></div><div class="container"><div class="booking-grid">
 <div class="reveal reveal-l"><div class="eyebrow">{f["eyebrow"]}</div><h2>{f["h2"]}</h2><p class="lede">{f["lede"]}</p><ul class="benefits">{ben}</ul></div>
 <div class="booking-form reveal reveal-r"><div class="form-eyebrow">{f["feyebrow"]}</div><h3>{f["fh3"]}</h3>
 <form id="bookingForm" data-tag="{lang} · {page}" data-sending="{f["sending"]}" data-sent="{f["sent"]}" data-sentmsg="{f["sent_msg"]}" data-err="{f["err"]}">
@@ -606,7 +610,7 @@ def main():
         c = json.load(open(os.path.join(ROOT, 'build/content', lang + '.json'), encoding='utf-8'))
         for page in ('home', 'summer', 'winter', 'freeride'):
             path = PATHS[lang][page]; R = '../' * path.count('/')
-            out = head(c, lang, page, R) + nav(c, lang, page, R) + BODY[page](c, lang, R) + booking(c, lang, page) + contact_footer(c, lang, R)
+            out = head(c, lang, page, R) + nav(c, lang, page, R) + BODY[page](c, lang, R) + booking(c, lang, page, R) + contact_footer(c, lang, R)
             full = os.path.join(ROOT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
             open(full, 'w', encoding='utf-8').write(out); urls.append(canon(lang, page)); print('ok', path, len(out))
     urls += build_blog()

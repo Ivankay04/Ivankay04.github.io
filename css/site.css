@@ -447,6 +447,8 @@
   }
   .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--tan); }
   .field textarea { resize: vertical; min-height: 80px; }
+  .field select { color-scheme: dark; }
+  .field select option { background: #1F1F1F; color: #F5EFE6; }
   .booking-form .note { font-size: 11px; color: var(--charcoal); margin-top: 12px; line-height: 1.5; }
 
   /* ----- contact ----- */
