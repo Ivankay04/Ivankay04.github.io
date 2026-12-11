@@ -69,7 +69,7 @@ def head(c, lang, page, R):
                "geo": {"@type": "GeoCoordinates", "latitude": 50.353, "longitude": 83.507},
                "areaServed": [{"@type": "AdministrativeArea", "name": "East Kazakhstan Region"}, {"@type": "TouristAttraction", "name": "Katon-Karagay National Park"},
                               {"@type": "Place", "name": "Altai Mountains"}, {"@type": "Place", "name": "Lake Markakol"}],
-               "knowsLanguage": ["ru", "en", "kk"], "sameAs": ["https://www.instagram.com/asferia_adventure/", "https://t.me/asferiakazakhstan"]}
+               "knowsLanguage": ["ru", "en", "kk", "zh"], "sameAs": ["https://www.instagram.com/asferia_adventure/", "https://t.me/asferiakazakhstan"]}
         faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r'<[^>]+>', '', a)}} for q, a in c['faq']['items']]}
         ld = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (org, faq))
@@ -78,6 +78,9 @@ def head(c, lang, page, R):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r'<[^>]+>', '', a)}} for q, a in c['freeride']['faq']['items']]}, ensure_ascii=False) + '</script>\n'
     if page in ('winter', 'freeride'):
         ld += trips_ld(c, lang, page)
+    if page == 'summer':
+        ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebPage", "name": m['title'], "description": m['desc'],
+            "url": canon(lang, page), "inLanguage": lang, "provider": {"@type": "TravelAgency", "@id": BASE + "#organization", "name": "Asferia Adventure"}}, ensure_ascii=False) + '</script>\n'
     return f'''<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}">
 <head>
