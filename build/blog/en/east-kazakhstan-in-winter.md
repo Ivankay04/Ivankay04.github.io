@@ -21,7 +21,7 @@ In summer, East Kazakhstan is jeep tracks, high lakes and the road to Belukha. I
 
 ## Snowcat trips — no skiing needed
 
-![Snowcat on the pass](01.jpg)
+![Snowcat with guests before the climb](01.jpg)
 
 A snowcat is a tracked vehicle built for deep snow. Ours carries up to 12 guests in a climate-controlled cabin. The trip climbs 10–15 km to a pass at about 2,000 m, with stops at viewpoints. At the top there are tables, a grill, lunch and hot tea. The whole outing from Ridder takes 5–6 hours, about four of them in the mountains.
 
@@ -29,7 +29,7 @@ It costs from 60,000 KZT per person in a group of 10–12. A private snowcat for
 
 ## Snowmobile tours
 
-![Snowmobiles in the forest](02.jpg)
+![Snowmobiles in the snowy forest](02.jpg)
 
 The same route, by snowmobile: two guests per machine, driven by our guides, groups of 2–6. The climb is faster and there is time for extra stops. From 80,000 KZT per person in a group of 4–6.
 
@@ -37,7 +37,7 @@ Both trips include the vehicles and fuel, the guide and drivers, the transfer fr
 
 ## Freeride
 
-![Freeride near Ridder](03.jpg)
+![Freeride terrain above Ridder](03.jpg)
 
 If you ski or snowboard, Ridder has freeride from mid-November to mid-April. Drop-offs are by utility snowmobile (8–10 runs a day) or by a Formatic-350 snowcat (5–8 runs a day). Tours are all-inclusive: three riding days and four nights at a base outside town, with meals, guide, avalanche gear and banya. Prices start at 370,000 KZT. Read more in our [guide to freeride in Kazakhstan](/blog/en/freeride-kazakhstan-ridder.html).
 
@@ -45,7 +45,7 @@ If you ski or snowboard, Ridder has freeride from mid-November to mid-April. Dro
 
 Fly into Ust-Kamenogorsk (Oskemen, UKK) via Almaty or Astana. Ridder is about two hours by road. We pick you up at the airport, book your accommodation in Ridder and drive you to the start each day.
 
-![Ridder in winter](04.jpg)
+![The Western Altai near Ridder in winter](04.jpg)
 
 ## What to wear
 

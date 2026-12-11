@@ -26,7 +26,7 @@ Freeride here is organised from two bases outside town, Klimovka and Vosmyorka. 
 
 ## Two ways up
 
-![Snowcat drop-off](01.jpg)
+![Snowcat on the way up](01.jpg)
 
 **Snowmobile drop-offs.** A utility snowmobile takes two riders up at a time. Expect 8–10 runs a day in groups of up to 6. More runs and more varied lines.
 
@@ -54,7 +54,6 @@ Prices per person for the whole tour:
 
 Snowmobile tours run with 4 riders or more (up to 6). Snowcat tours run with 10 or more (up to 12–14). If your group is smaller, write to us and we will find an option.
 
-![The base](03.jpg)
 
 ## A typical day
 
@@ -69,7 +68,6 @@ A sample schedule — times shift with weather and the type of drop-off:
 
 On arrival day you check in around 13:30, meet the guide for a briefing at 18:00 and have dinner at 19:00. On the last day you leave the base at noon.
 
-![Evening at the base](04.jpg)
 
 ## Getting there
 
